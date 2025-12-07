@@ -1,0 +1,98 @@
+DEFINE
+  FUNCTION UDF_SVGPillCanvas =
+    ( label : STRING,
+      bgColor : STRING,
+      borderColor : STRING,
+      textColor : STRING,
+      showBorder : DECIMAL,   // 1 = border, 0 = no border
+      dotColor : STRING,
+      showDot : DECIMAL       // 1 = dot, 0 = no dot
+    ) =>
+    VAR fontSize     = 11
+    VAR canvasWidth  = 200
+    VAR canvasHeight = 28
+    VAR leftPad      = 8
+
+    VAR _pillH   = 24
+    VAR _corner  = 12
+    VAR _charW   = 6
+    VAR _hPad    = 9
+    VAR _textLen = LEN(label)
+
+    /* ---------- Base paddings ---------- */
+    VAR _baseTextPad = 8          // text padding from left border when NO dot
+    VAR _gapAfterDot = 6          // gap between dot and text when dot is shown
+
+    /* ---------- Dot geometry ---------- */
+    VAR _dotR       = fontSize * 0.55 / 2
+    VAR _dotOffsetX = leftPad + _baseTextPad   // center of dot
+    VAR _dotOffsetY = canvasHeight / 2
+
+    /* ---------- Text geometry ---------- */
+    VAR _extraLeft =
+        IF(
+            showDot = 1,
+            _baseTextPad + (_dotR * 2) + _gapAfterDot,   // base pad + dot diameter + gap
+            _baseTextPad                                  // only base pad when no dot
+        )
+
+    VAR _pillW =
+        _textLen * _charW + _hPad + _extraLeft
+
+    VAR _rectY = (canvasHeight - _pillH) / 2
+    VAR _textX = leftPad + _extraLeft         // left-aligned text
+    VAR _textY = canvasHeight / 2
+
+    /* ---------- Border logic ---------- */
+    VAR _strokeColor =
+        IF(showBorder = 1, borderColor, "none")
+
+    VAR _strokeWidth =
+        IF(showBorder = 1, "1", "0")
+
+    /* ---------- SVG shapes ---------- */
+    VAR _rect =
+        "<rect x=""" & leftPad &
+        """ y=""" & _rectY &
+        """ width=""" & (_pillW - 1) &
+        """ height=""" & (_pillH - 1) &
+        """ rx=""" & _corner &
+        """ fill=""" & bgColor &
+        """ stroke=""" & _strokeColor &
+        """ stroke-width=""" & _strokeWidth & """ />"
+
+    VAR _svgDot =
+        IF(
+            showDot = 1,
+            "<circle cx=""" & _dotOffsetX &
+            """ cy=""" & _dotOffsetY &
+            """ r=""" & _dotR &
+            """ fill=""" & dotColor & """ />",
+            ""
+        )
+
+    VAR _svgText =
+        "<text x=""" & _textX &
+        """ y=""" & _textY &
+        """ dominant-baseline=""middle"" text-anchor=""start"" fill=""" & textColor &
+        """ font-family=""Segoe UI"" font-size=""" & fontSize &
+        "px"" font-weight=""400"">" &
+            label &
+        "</text>"
+
+    VAR _svg =
+        "<svg xmlns=""http://www.w3.org/2000/svg"" width=""" & canvasWidth &
+        """ height=""" & canvasHeight &
+        """ viewBox=""0 0 " & canvasWidth & " " & canvasHeight & """>" &
+            _rect &
+            _svgDot &
+            _svgText &
+        "</svg>"
+
+    RETURN
+        UDF_EncodeSVG(_svg)
+
+
+
+
+

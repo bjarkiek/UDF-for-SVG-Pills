@@ -1,0 +1,5 @@
+relationship 4ad1b18c-f417-4daa-96ad-65d44f0d32fe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tasks.'Due Date'
+	toColumn: LocalDateTable_c8c6166e-9ec3-46e2-a56d-6ffec05439d0.Date
+

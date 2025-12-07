@@ -1,0 +1,81 @@
+table Tasks
+	lineageTag: e3ee1c15-fd76-48df-a4b0-cd52df543ab6
+
+	column 'Task ID'
+		dataType: string
+		lineageTag: 3b36cda1-3823-477b-8697-f7a49b4f0ad3
+		summarizeBy: none
+		sourceColumn: Task ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project
+		dataType: string
+		lineageTag: 6f768d63-8013-4759-b6ed-f9963d401a9d
+		summarizeBy: none
+		sourceColumn: Project
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Name'
+		dataType: string
+		lineageTag: a497e5d1-df23-45e5-8d8f-b7db1a742e46
+		summarizeBy: none
+		sourceColumn: Task Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To'
+		dataType: string
+		lineageTag: 8225ac57-37c5-4498-bab0-d675c6d6c0a4
+		summarizeBy: none
+		sourceColumn: Assigned To
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: e07b9b3d-f731-4701-9d41-56956172ef0f
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 793c79a6-1030-46c7-9e58-94c7988c913d
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		variation Variation
+			isDefault
+			relationship: 4ad1b18c-f417-4daa-96ad-65d44f0d32fe
+			defaultHierarchy: LocalDateTable_c8c6166e-9ec3-46e2-a56d-6ffec05439d0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Priority
+		dataType: string
+		lineageTag: d2041b4e-d089-4698-bc37-25e257cf1a60
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tasks = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("G:\My Drive\Power BI\Dashboards\Demos\UDF for SVG Pills\project_tasks.txt"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Task ID", type text}, {"Project", type text}, {"Task Name", type text}, {"Assigned To", type text}, {"Status", type text}, {"Due Date", type date}, {"Priority", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

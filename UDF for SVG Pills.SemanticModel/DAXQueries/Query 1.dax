@@ -1,0 +1,17 @@
+DEFINE
+  FUNCTION UDF_EncodeSVG =
+    ( svg : STRING ) =>
+    VAR s0 = SUBSTITUTE(svg, "%", "%25")
+    VAR s1 = SUBSTITUTE(s0 , "#", "%23")
+    VAR s2 = SUBSTITUTE(s1 , "<", "%3C")
+    VAR s3 = SUBSTITUTE(s2 , ">", "%3E")
+    VAR s4 = SUBSTITUTE(s3 , """", "%22")
+    VAR s5 = SUBSTITUTE(s4 , "'", "%27")
+    VAR s6 = SUBSTITUTE(s5 , " ", "%20")
+    VAR s7 = SUBSTITUTE(s6 , ":", "%3A")
+    VAR s8 = SUBSTITUTE(s7 , "/", "%2F")
+    VAR s9 = SUBSTITUTE(s8 , "?", "%3F")
+    VAR sA = SUBSTITUTE(s9 , "=", "%3D")
+    VAR sB = SUBSTITUTE(sA , "&", "%26")
+    RETURN "data:image/svg+xml;utf8," & sB
+

@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Tasks","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Tasks
+ref table DateTableTemplate_0d8bea73-c582-434f-91fb-7bdc28cdee21
+ref table LocalDateTable_c8c6166e-9ec3-46e2-a56d-6ffec05439d0
+ref table _Measures
+
+ref cultureInfo en-US
+

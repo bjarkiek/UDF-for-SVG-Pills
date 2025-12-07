@@ -1,0 +1,328 @@
+table _Measures
+	lineageTag: 1d07acc7-05a5-4e89-991e-52b9bdae360d
+
+	measure _ColorGrey100 = "#E6E8EA"
+		displayFolder: _Colors
+		lineageTag: b4fd2567-380a-4863-957e-fbe750e78a0d
+
+	measure _ColorGrey300 = "#C6CBD2"
+		displayFolder: _Colors
+		lineageTag: 62bb1f9b-8531-4d72-b12c-1759676eb413
+
+	measure _ColorGrey700 = "#4B5563"
+		displayFolder: _Colors
+		lineageTag: 7ae4f149-15c3-4cc9-97cb-4c4f2f10edd6
+
+	measure 'Task Status Pill' = ```
+			
+			VAR _label = SELECTEDVALUE(Tasks[Status])
+			
+			VAR _bgColor     = [Status Background Color]
+			VAR _borderColor = [Status Border Color]
+			VAR _textColor   = [_ColorTextDark]
+			VAR _dotColor = [Status Border Color]
+			
+			RETURN
+			    IF(
+			        ISBLANK(_label),
+			        BLANK(),
+			        UDF_SVGPillCanvas(
+			            _label,
+			            _bgColor,
+			            _borderColor,
+			            _textColor,
+			            1,
+			            _dotColor, 
+			            0         
+			    )
+			  )
+			
+			
+			```
+		displayFolder: Visualization\SVG Pills
+		lineageTag: 98e425dc-c348-4f07-82d9-b44263e55f89
+		dataCategory: ImageUrl
+
+	measure _ColorAccent1Ligh = "#E6FAF2"
+		displayFolder: _Colors\Accents\Light
+		lineageTag: c7455be5-9d0b-4e47-ad69-a9d6bea1c2d4
+
+	measure _ColorAccent1Dark = "#6CBE77"
+		displayFolder: _Colors\Accents\Dark
+		lineageTag: b2081467-1461-4369-a1f2-7c601f738a49
+
+	measure _ColorAccent2Light = "#E9F0FF"
+		displayFolder: _Colors\Accents\Light
+		lineageTag: 9372d821-1b82-48ab-9bbe-0ad370e8f819
+
+	measure _ColorAccent2Dark = "#383BFE"
+		displayFolder: _Colors\Accents\Dark
+		lineageTag: f0b2b010-cfc4-46a6-9eab-77f043f115a3
+
+	measure _ColorAccent3Light = "#EEF0FF"
+		displayFolder: _Colors\Accents\Light
+		lineageTag: 83c95e90-39c2-4d76-89fa-2289c32d2375
+
+	measure _ColorAccent3Dark = "#6366F1"
+		displayFolder: _Colors\Accents\Dark
+		lineageTag: 75ce5773-6bfb-47d6-9266-bd6b28d8adaa
+
+	measure _ColorAccent4Light = "#FFF7E8"
+		displayFolder: _Colors\Accents\Light
+		lineageTag: 21aef2bc-b54d-4350-8f99-12438d617a50
+
+	measure _ColorAccent4Dark = "#F78653"
+		displayFolder: _Colors\Accents\Dark
+		lineageTag: c3ce71a8-1075-4270-9bb0-e8b3775a5fb6
+
+	measure _ColorAccent5Light = "#FDEDEF"
+		displayFolder: _Colors\Accents\Light
+		lineageTag: be337e2b-7221-4e08-87db-e4b7a6a1a0e0
+
+	measure _ColorAccent5Dark = "#F05660"
+		displayFolder: _Colors\Accents\Dark
+		lineageTag: 5499c8f7-2065-4af4-a41d-4d19494f72ee
+
+	measure _ColorAccent6Light = "#E6F8F9"
+		displayFolder: _Colors\Accents\Light
+		lineageTag: a545c599-0e05-4ead-a5a1-3cff9e873969
+
+	measure _ColorAccent6Dark = "#2AB8C0"
+		displayFolder: _Colors\Accents\Dark
+		lineageTag: 97711b87-f28a-47dd-a8ea-3c31b38112a5
+
+	measure _ColorAccent7Light = "#F5EDFF"
+		displayFolder: _Colors\Accents\Light
+		lineageTag: 26f16274-97f0-4891-8d9b-926ae2bfa040
+
+	measure _ColorAccent7Dark = "#9A8EFD"
+		displayFolder: _Colors\Accents\Dark
+		lineageTag: 6215dd18-7062-4cd3-8ee8-7d3103e91825
+
+	measure _ColorAccent8Light = "#FDEAF4"
+		displayFolder: _Colors\Accents\Light
+		lineageTag: 53827b14-1f34-40d2-bd26-10e4c46e3a47
+
+	measure _ColorAccent8Dark = "#F161A3"
+		displayFolder: _Colors\Accents\Dark
+		lineageTag: 25c7e5f5-780d-4980-b0db-950113899a34
+
+	measure _ColorAccent9Light = "#F2F4F7"
+		displayFolder: _Colors\Accents\Light
+		lineageTag: 6f23f010-23e5-4942-842b-ab2aacdd8281
+
+	measure _ColorAccent9Dark = "#C6CBD2"
+		displayFolder: _Colors\Accents\Dark
+		lineageTag: 5f6a22b4-ecf4-47bc-9b12-614f6db42996
+
+	measure _ColorAccent10Light = "#E7F4FF"
+		displayFolder: _Colors\Accents\Light
+		lineageTag: cdddd443-31de-42af-9c6e-e924cc22df67
+
+	measure _ColorAccent10Dark = "#3BA0F2"
+		displayFolder: _Colors\Accents\Dark
+		lineageTag: c91c859b-cd40-4b68-bd2d-c26d0d41aac9
+
+	measure _ColorTextLight = "#FDFDFD"
+		displayFolder: _Colors\Text
+		lineageTag: 4da92e6a-8ae9-47b7-8002-ec8c7924bbed
+
+	measure _ColorTextDark = "#0D0C0F"
+		displayFolder: _Colors\Text
+		lineageTag: 52437c19-a690-472b-8e28-6c209cd55d8a
+
+	measure 'Status Background Color' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Tasks[Status]),
+			    "Completed",   [_ColorAccent1Ligh],
+			    "In Progress", [_ColorAccent2Light],
+			    "Not Started", [_ColorAccent9Light],
+			    "At Risk",     [_ColorAccent5Light],
+			    "On Hold",     [_ColorAccent7Light],
+			    [_ColorAccent3Light]
+			)
+		displayFolder: Visualization
+		lineageTag: e64ec539-db1a-4d3b-ba64-7dabc13f0baf
+
+	measure 'Status Border Color' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Tasks[Status]),
+			    "Completed",   [_ColorAccent1Dark],
+			    "In Progress", [_ColorAccent2Dark],
+			    "Not Started", [_ColorAccent9Dark],
+			    "At Risk",     [_ColorAccent5Dark],
+			    "On Hold",     [_ColorAccent7Dark],
+			    [_ColorAccent3Dark]
+			)
+		displayFolder: Visualization
+		lineageTag: 9e626366-b1b8-40bf-b36e-d4f75418827f
+
+	measure 'Status Text Color' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Tasks[Status]),
+			    "Completed",   [_ColorTextDark],
+			    "In Progress", [_ColorTextLight],
+			    "Not Started", [_ColorTextDark],
+			    "At Risk",     [_ColorTextLight],
+			    "On Hold",     [_ColorTextDark],
+			    [_ColorTextDark]
+			)
+		displayFolder: Visualization
+		lineageTag: 5b76f7db-3e0c-433c-a1d4-4652be2c6508
+
+	measure _ColorWhite = "#FFFFFF"
+		displayFolder: _Colors
+		lineageTag: 3e0794c3-059a-48cf-8bf8-bc82792806aa
+
+	measure 'Task Priority Pill' = ```
+			
+			VAR _label = SELECTEDVALUE(Tasks[Priority])
+			
+			VAR _bgColor     = [_ColorWhite]
+			VAR _borderColor = [_ColorGrey100]
+			VAR _textColor   = [_ColorTextDark]
+			VAR _dotColor = 
+			    SWITCH(
+			        SELECTEDVALUE(Tasks[Priority]),
+			        "High", [_ColorAccent5Dark],
+			        "Medium", [_ColorAccent4Dark],
+			        "Low", [_ColorAccent1Dark]
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(_label),
+			        BLANK(),
+			        UDF_SVGPillCanvas(
+			            _label,
+			            _bgColor,
+			            _borderColor,
+			            _textColor,
+			            1,
+			            _dotColor,  
+			            1           
+			    )
+			  )
+			```
+		displayFolder: Visualization\SVG Pills
+		lineageTag: 57d11c44-eb41-4645-9def-4b69b5951b85
+		dataCategory: ImageUrl
+
+	measure 'Task Card SVG' = ```
+			
+			VAR _task  = SELECTEDVALUE(Tasks[Task Name])
+			VAR _proj  = SELECTEDVALUE(Tasks[Project])
+			
+			-- Task name + emoji
+			VAR _taskWithEmoji =
+			    SWITCH(
+			        _task,
+			        "Wireframe Home Page",              "🧱 Wireframe Home Page",
+			        "Implement Navigation",             "🧭 Implement Navigation",
+			        "QA Testing",                       "🧪 QA Testing",
+			        "Extract Legacy Data",              "📦 Extract Legacy Data",
+			        "Transform Dataset",                "🔄 Transform Dataset",
+			        "Validate Records",                 "✅ Validate Records",
+			        "UI Mockups",                       "🎨 UI Mockups",
+			        "API Integration",                  "🔌 API Integration",
+			        "Bug Fix Round 1",                  "🐞 Bug Fix Round 1",
+			        "Release v1.0",                     "🚀 Release v1.0",
+			        "Fix Critical Data Issues",         "🧯 Fix Critical Data Issues",
+			        "Finalize Copy",                    "✍️ Finalize Copy",
+			        "App Store Submission",             "📱 App Store Submission",
+			        "Design Review with Stakeholders",  "👥 Design Review with Stakeholders",
+			        _task
+			    )
+			
+			VAR canvasWidth  = 200
+			VAR canvasHeight = 28
+			
+			VAR svg =
+			    "<svg xmlns=""http://www.w3.org/2000/svg"" width=""" & canvasWidth &
+			    """ height=""" & canvasHeight & """ viewBox=""0 0 " & canvasWidth & " " & canvasHeight & """>" &
+			
+			        /* First line: task (bold) — Y=11 fits well inside 28px */
+			        "<text x=""4"" y=""12"" font-family=""Segoe UI Emoji, Segoe UI"" " &
+			        "font-size=""12px"" font-weight=""600"" fill=""#111827"">" &
+			            _taskWithEmoji &
+			        "</text>" &
+			
+			        /* Second line: project (light text) — Y=28 (with 9px font) fits perfectly */
+			        "<text x=""4"" y=""24"" font-family=""Segoe UI"" " &
+			        "font-size=""10px"" font-weight=""400"" fill=""#6B7280"">" &
+			            _proj &
+			        "</text>" &
+			
+			    "</svg>"
+			
+			RETURN
+			    IF(ISBLANK(_task), BLANK(), UDF_EncodeSVG(svg))
+			
+			
+			```
+		displayFolder: Visualization
+		lineageTag: 2048fade-2166-42d9-a3d8-7bb1a38006b6
+		dataCategory: ImageUrl
+
+	measure 'Status Background Color 2' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Tasks[Status]),
+			    "Completed",   [_ColorAccent1Dark],
+			    "In Progress", [_ColorAccent2Dark],
+			    "Not Started", [_ColorAccent4Dark],
+			    "At Risk",     [_ColorAccent5Dark],
+			    "On Hold",     [_ColorAccent7Dark],
+			    [_ColorAccent3Dark]
+			)
+		displayFolder: Visualization
+		lineageTag: 2b5fffa2-8732-40ed-8b9b-b0fa3aefb7a9
+
+	measure 'Task Status Pill 2' = ```
+			
+			VAR _label = SELECTEDVALUE(Tasks[Status])
+			
+			VAR _bgColor     = [Status Background Color 2]
+			VAR _borderColor = [_ColorWhite]
+			VAR _textColor   = [_ColorWhite]
+			VAR _dotColor = [Status Border Color]
+			
+			RETURN
+			    IF(
+			        ISBLANK(_label),
+			        BLANK(),
+			        UDF_SVGPillCanvas(
+			            _label,
+			            _bgColor,
+			            _borderColor,
+			            _textColor,
+			            0,
+			            _dotColor,  -- dot color from measure
+			            0           -- showDot (1 = yes, 0 = no)
+			    )
+			  )
+			
+			```
+		displayFolder: Visualization\SVG Pills
+		lineageTag: c7b8c96a-51cc-49bd-90a7-a94ea5a35502
+		dataCategory: ImageUrl
+
+	measure 'Color Transparent' = "#FFFFFF00"
+		displayFolder: _Colors
+		lineageTag: bb110a67-1aef-40d9-8639-f9d58517ecf1
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "UDF for SVG Pills"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "43b2d35d-1e5f-4bfe-bed7-40aa62986d92"
+  }
+}
